@@ -45,7 +45,7 @@ https://www.shellunix.com/awk.html
 `who -b` | awk '{print $3" "$4}'
 
 * Si LVM est actif ou pas. (Logical Volume Manager)
-`lsblk`
+`lsblk | grep lvm`
 
 * Le nombre de connexions actives.
 `netstat` | grep "ESTABLISHED" | wc -l
