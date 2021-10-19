@@ -23,18 +23,14 @@ https://www.shellunix.com/awk.html
 
 ----- 
 * L’architecture de votre système d’exploitation ainsi que sa version de kernel. : 
-
-`cat /etc/issue/`
-`cat /etc/debian_version`
-`uname -m`
-`cat /proc/version`
+`uname -a`
 
 * Le nombre de processeurs physiques.
-`cat /proc/cpuinfo | grep -c ^processor
+`grep -c ^processor /proc/cpuinfo | wc-l`
 
 * Le nombre de processeurs virtuels :
 (_Un processeur virtuel est la représentation d'un coeur de processeur physique pour le système d'exploitation d'une partition logique utilisant des processeurs partagés._)
-`cat /proc/cpuinfo`
+`grep -c ^processor /proc/cpuinfo | wc-l`
 
 * La mémoire vive disponible actuelle sur votre serveur ainsi que son taux d’utilisation sous forme de pourcentage.
 `free -m`
@@ -42,33 +38,63 @@ https://www.shellunix.com/awk.html
 * La mémoire disponible actuelle sur votre serveur ainsi que son taux d’utilisation sous forme de pourcentage.
 `free -m`
 
-* Le taux d’utilisation actuel de s processeurs sous forme de pourcentage.
+* Le taux d’utilisation actuel des processeurs sous forme de pourcentage.
+`df`
 
 * La date et l’heure du dernier redémarrage.
 `who -b` | awk '{print $3" "$4}'
 
 * Si LVM est actif ou pas. (Logical Volume Manager)
-
+`lsblk`
 
 * Le nombre de connexions actives.
 `netstat` | grep "ESTABLISHED" | wc -l
 
 * Le nombre d’utilisateurs utilisant le serveur.
-`who | wc -l
+`who | wc -l`
 
 * L’adresse IPv4 de votre serveur, ainsi que son adresse MAC (Media Access Control).`
-Adresse IPv5 : `ip -c a | grep "inet" | awk '{print $2}'
+Adresse IPv4 : `ip -c a | grep "inet" | awk '{print $2}'
 Adresse Mac : `ip -c a | grep "link/ether | awk '{print $2}'
 
 * Le nombre de commande executées avec le programme sudo.
 grep 'sudo' /var/log/auth.log | wc -l
 
 
----- 
 
-SCRIPT FINAL 
+***
 
-#!/bin/bash
+
+### SCRIPT FINAL 
+
+`#!/bin/bash
+arc=$(uname -a)
+pcpu=$(grep -c ^processor /proc/cpuinfo | wc-l)
+vcpu=$
+mem=$(free -m)
+dsk=$
+lboost=$(who -b` | awk '{print $3" "$4})
+lvm = 
+co=$(netstat | grep "ESTABLISHED" | wc -l)
+user=$(who | wc -l)
+ip=$(ip -c a | grep "inet" | awk '{print $2})
+mac=$(ip -c a | grep "link/ether | awk '{print $2})
+sudo=$(grep 'sudo' /var/log/auth.log | wc -l)
+
+
+wall " #Architecture: $arc
+#CPU physical: $pcpu
+#vCPU: $vcpu
+#Memory Usage: 
+#Disk Usage: 
+#CPU Load: 
+#Last Boot: $lboost
+#LVM use : 
+#Connexions TCP: $co ESTABLISHED
+#User log: $user
+#Network: $ip ($mac)
+#Sudo: $sudo"
+`
 
 
 
