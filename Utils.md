@@ -88,27 +88,27 @@ grep 'sudo' /var/log/auth.log | wc -l
 
 ### SCRIPT FINAL 
 
-`#!/bin/bash
-arc=$(uname -a)
-pcpu=$(grep -c ^processor /proc/cpuinfo | wc-l)
-vcpu=$(grep "^processor" /proc/cpuinfo | wc-l)
-memt=$(free -m | awk '$1 == Mem:" {print $2}')
-memu=$(free -m | awk '$1 == Mem:" {print $3})
-memp=$(free -m | awk '$1 == "Mem:" {print $3/$2*100})
-dskt=$(df --total -Bg| awk '$1 == total" {print $2})
-dsktu=$(df --total -Bm| awk '$1 == total" {print $3})
-dskp=$(df --total | awk '$1 == total" {print $5})
-cpul=$(top -bn1 | grep "^%Cpu" | awk '{print $4}')
-lboost=$(who -b` | awk '{print $3" "$4})
-lvm =$(lsblk | grep "lvm" | awk '{if ($1) {print "yes"; exit;} else {print "no"}})
-co=$(netstat | grep "ESTABLISHED" | wc -l)
-user=$(who | wc -l)
-ip=$(ip -c a | grep "inet" | awk '{print $2})
-mac=$(ip -c a | grep "link/ether | awk '{print $2})
-sudo=$(grep 'sudo' /var/log/auth.log | wc -l)
+`#!/bin/bash`
+`arc=$(uname -a)`
+`pcpu=$(grep -c ^processor /proc/cpuinfo | wc-l)`
+`vcpu=$(grep "^processor" /proc/cpuinfo | wc-l)`
+`memt=$(free -m | awk ' == Mem:" {print }')`
+`memu=$(free -m | awk ' == Mem:" {print }')`
+`memp=$(free -m | awk ' == "Mem:" {print /*100}')`
+`dskt=$(df --total -Bg| awk ' == total" {print }')`
+`dsktu=$(df --total -Bm| awk ' == total" {print }')`
+`dskp=$(df --total | awk ' == total" {print }')`
+`cpul=$(top -bn1 | grep "^%Cpu" | awk '{print }')`
+`lboost=$(who -b | awk '{print " "}')`
+`lvm =$(lsblk | grep "lvm" | awk '{if () {print "yes"; exit;} else {print "no"}}')`
+`co=$(netstat | grep "ESTABLISHED" | wc -l)`
+`user=$(who | wc -l)`
+`ip=$(ip -c a | grep "inet" | awk '{print }')`
+`mac=$(ip -c a | grep "link/ether | awk '{print }')`
+`sudo=$(grep 'sudo' /var/log/auth.log | wc -l)`
 
 
-wall " #Architecture: $arc
+`wall " #Architecture: $arc
 #CPU physical: $pcpu
 #vCPU: $vcpu
 #Memory Usage: $memu/${memt}MB ($memp%)
@@ -119,8 +119,7 @@ wall " #Architecture: $arc
 #Connexions TCP: $co ESTABLISHED
 #User log: $user
 #Network: $ip ($mac)
-#Sudo: $sudo"
-`
+#Sudo: $sudo"`
 
 
 
