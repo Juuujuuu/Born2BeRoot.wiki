@@ -40,7 +40,7 @@ Source : https://qastack.fr/unix/57920/how-do-i-know-which-processors-are-physic
 
 * Le nombre de processeurs virtuels : Un processeur virtuel est la représentation d'un coeur de processeur physique pour le système d'exploitation d'une partition logique utilisant des processeurs partagés.
 Source : https://www.looklinux.com/check-number-of-processor-vcpu-on-linux-virtual-private-server/
-`grep "^processor" /proc/cpuinfo | wc-l`
+`grep "^processor" /proc/cpuinfo | wc -l`
 
 * La mémoire vive disponible actuelle sur votre serveur ainsi que son taux d’utilisation sous forme de pourcentage : quand je tape "free -m", je souhaite récupérer les info de la ligne "Mem". 
 > Total : `free -m | awk '$1 == "Mem:" {print $2}'`
@@ -53,9 +53,9 @@ Source : https://waytolearnx.com/2019/05/10-commandes-pour-verifier-lespace-disq
 Le flag ' -Bg' permet d'afficher en Gb.
 Le flag ' -Bm'permet d'afficher en Mb
 
-> Total : `df --total -Bg| awk '$1 == total" {print $2}`
-> Utilisé : `df --total -Bm| awk '$1 == total" {print $3}`
-> Total en % : `df --total | awk '$1 == total" {print $5}`
+> Total : `df --total -Bg| awk '$1 == "total" {print $2}`
+> Utilisé : `df --total -Bm| awk '$1 == "total" {print $3}`
+> Total en % : `df --total | awk '$1 == "total" {print $5}`
 
 * Le taux d’utilisation actuel des processeurs sous forme de pourcentage : Le programme top fournit une vue dynamique temps réel du système en cours d'exécution. 
 Source : http://manpages.ubuntu.com/manpages/cosmic/fr/man1/top.1.html
@@ -74,12 +74,14 @@ Le flag '-bn1' permet de "figer" la table top pour récupérer les infos.
 * Le nombre d’utilisateurs utilisant le serveur.
 `who | wc -l`
 
-* L’adresse IPv4 de votre serveur, ainsi que son adresse MAC (Media Access Control).`
-Adresse IPv4 : `ip -c a | grep "inet" | awk '{print $2}'
+* L’adresse IPv4 de votre serveur, ainsi que son adresse MAC (Media Access Control).
+Source : man de hostname 
+Adresse IPv4 : `hostname -I`
 Adresse Mac : `ip -c a | grep "link/ether | awk '{print $2}'
 
-* Le nombre de commande executées avec le programme sudo.
-grep 'sudo' /var/log/auth.log | wc -l
+* Le nombre de commande executées avec le programme sudo. Pour avoir un grep normal, il faut employer le flag ' --text'
+Source : https://stackoverflow.com/questions/23512852/grep-binary-file-matches-how-to-get-normal-grep-output
+`grep --text "COMMAND=' /var/log/auth.log | wc -l`
 
 
 
@@ -90,36 +92,36 @@ grep 'sudo' /var/log/auth.log | wc -l
 
 `#!/bin/bash`
 `arc=$(uname -a)`
-`pcpu=$(grep -c ^processor /proc/cpuinfo | wc-l)`
-`vcpu=$(grep "^processor" /proc/cpuinfo | wc-l)`
-`memt=$(free -m | awk ' == Mem:" {print }')`
-`memu=$(free -m | awk ' == Mem:" {print }')`
+`pcpu=$(grep "physical id" /proc/cpuinfo |wc -l)`
+`vcpu=$(grep "^processor" /proc/cpuinfo | wc -l)`
+`memt=$(free -m | awk ' == "Mem:" {print }')`
+`memu=$(free -m | awk ' == "Mem:" {print }')`
 `memp=$(free -m | awk ' == "Mem:" {print /*100}')`
-`dskt=$(df --total -Bg| awk ' == total" {print }')`
-`dsktu=$(df --total -Bm| awk ' == total" {print }')`
-`dskp=$(df --total | awk ' == total" {print }')`
+`dskt=$(df --total -Bg| awk ' == "total" {print }')`
+`dsku=$(df --total -Bm| awk ' == "total" {print }')`
+`dskp=$(df --total | awk ' == "total" {print }')`
 `cpul=$(top -bn1 | grep "^%Cpu" | awk '{print }')`
 `lboost=$(who -b | awk '{print " "}')`
-`lvm =$(lsblk | grep "lvm" | awk '{if () {print "yes"; exit;} else {print "no"}}')`
+`lvm=$(lsblk | grep "lvm" | awk '{if () {print "yes"; exit;} else {print "no"}}')`
 `co=$(netstat | grep "ESTABLISHED" | wc -l)`
 `user=$(who | wc -l)`
-`ip=$(ip -c a | grep "inet" | awk '{print }')`
-`mac=$(ip -c a | grep "link/ether | awk '{print }')`
-`sudo=$(grep 'sudo' /var/log/auth.log | wc -l)`
+`ip=$(hostname -I)
+`mac=$(ip -c a | grep "link/ether" | awk '{print $2}')`
+`sudo=$(grep --text "COMMAND=' /var/log/auth.log | wc -l)`
 
 
 `wall " #Architecture: $arc
 #CPU physical: $pcpu
 #vCPU: $vcpu
 #Memory Usage: $memu/${memt}MB ($memp%)
-#Disk Usage: $dsku/$(dskt)Gb ($dskp%)
+#Disk Usage: $dsku/${dskt}Gb ($dskp%)
 #CPU Load:$cpul%
 #Last Boot: $lboost
 #LVM use : $lvm
 #Connexions TCP: $co ESTABLISHED
 #User log: $user
 #Network: $ip ($mac)
-#Sudo: $sudo"`
+#Sudo: $sudo cmd"`
 
 
 
