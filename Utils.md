@@ -115,7 +115,7 @@ grep 'sudo' /var/log/auth.log | wc -l
 #Disk Usage: $dsku/$(dskt)Gb ($dskp%)
 #CPU Load:$cpul%
 #Last Boot: $lboost
-#LVM use : $lsblk
+#LVM use : $lvm
 #Connexions TCP: $co ESTABLISHED
 #User log: $user
 #Network: $ip ($mac)
