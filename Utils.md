@@ -94,15 +94,15 @@ Source : https://stackoverflow.com/questions/23512852/grep-binary-file-matches-h
 `arc=$(uname -a)`
 `pcpu=$(grep "physical id" /proc/cpuinfo |wc -l)`
 `vcpu=$(grep "^processor" /proc/cpuinfo | wc -l)`
-`memt=$(free -m | awk ' == "Mem:" {print }')`
-`memu=$(free -m | awk ' == "Mem:" {print }')`
-`memp=$(free -m | awk ' == "Mem:" {print /*100}')`
-`dskt=$(df --total -Bg| awk ' == "total" {print }')`
-`dsku=$(df --total -Bm| awk ' == "total" {print }')`
-`dskp=$(df --total | awk ' == "total" {print }')`
-`cpul=$(top -bn1 | grep "^%Cpu" | awk '{print }')`
-`lboost=$(who -b | awk '{print " "}')`
-`lvm=$(lsblk | grep "lvm" | awk '{if () {print "yes"; exit;} else {print "no"}}')`
+`memt=$(free -m | awk '$1 == "Mem:" {print $3}')`
+`memu=$(free -m | awk '$1 == "Mem:" {print $2}')`
+`memp=$(free -m | awk '$1 == "Mem:" {print $3/$2*100}' | cut -c -5)`
+`dskt=$(df --total -Bg| grep "total" | awk {print $2}')`
+`dsku=$(df --total -Bm| grep "total" | awk '{print $3}')`
+`dskp=$(df --total | grep "total" | awk '{print $5}')`
+`cpul=$(top -bn1 | grep "^%Cpu" | awk '{print $4}')`
+`lboost=$(who -b | awk '{print $3" "$4}')`
+`lvm=$(lsblk | grep "lvm" | awk '{if ($1) {print "yes"; exit;} else {print "no"}}')`
 `co=$(netstat | grep "ESTABLISHED" | wc -l)`
 `user=$(who | wc -l)`
 `ip=$(hostname -I)
